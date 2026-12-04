@@ -1,9 +1,16 @@
+"use client"
 import { Button } from "@/components/ui/button";
+import { authClient } from "@/lib/auth-client";
 import { AiArtIcon, GithubIcon, GoogleIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
 
 const AuthPage = () => {
+  async function authSocial(social: "google" | "github"){
+    await authClient.signIn.social({
+      provider: social
+    })
+  }
   return (
     <div className="gap-2 flex-1 h-full flex items-center justify-center flex-col">
       
@@ -14,8 +21,8 @@ const AuthPage = () => {
       <p className="text-sm text-muted-foreground">Authenticate your account to get started.</p>
       
       <div className="space-y-4 mt-4">
-        <Button className="w-full" size={"lg"}><HugeiconsIcon icon={GoogleIcon} /> Sign In with Google</Button>
-        <Button variant={"outline"} className="w-full" size={"lg"}><HugeiconsIcon icon={GithubIcon} /> Sign In with GitHub</Button>
+        <Button className="w-full" size={"lg"} type="button" onClick={() => authSocial("google")}><HugeiconsIcon icon={GoogleIcon}  /> Sign In with Google</Button>
+        <Button variant={"outline"} className="w-full" size={"lg"} type="button" onClick={() => authSocial("github")}><HugeiconsIcon icon={GithubIcon}  /> Sign In with GitHub</Button>
       </div>
       <div className="flex items-center justify-center mt-2">
         <p className="text-center text-xs text-muted-foreground">Choose your preferred authentication method to continue.</p>
