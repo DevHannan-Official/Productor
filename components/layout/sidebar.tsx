@@ -1,4 +1,5 @@
 "use client";
+
 import { useSession } from "@/lib/auth-client";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Button } from "../ui/button";
@@ -15,65 +16,110 @@ import {
 } from "../ui/sidebar";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
+  AccessibilityIcon,
   BellDotIcon,
   BookBookmark01Icon,
   Calendar02Icon,
   Chart01Icon,
   CheckmarkSquare02Icon,
   Home04Icon,
+  LockIcon,
+  LogOutIcon,
+  PaintBoardIcon,
   PreferenceVerticalIcon,
   Target01Icon,
   TimerIcon,
+  UserCircleIcon,
 } from "@hugeicons/core-free-icons";
 import { usePathname } from "next/navigation";
+import { ReactNode, useState } from "react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "../ui/dialog";
+
+const SettingsDialog = ({ children }: { children: ReactNode }) => {
+  const [activeTab, setActiveTab] = useState("general");
+
+  const tabs = [
+    { icon: PreferenceVerticalIcon, label: "General", key: "general" },
+    { icon: PaintBoardIcon, label: "Appearance", key: "appearance" },
+    { icon: UserCircleIcon, label: "Account", key: "account" },
+    { icon: LockIcon, label: "Privacy", key: "privacy" },
+    { icon: AccessibilityIcon, label: "Accessibility", key: "accessibility" },
+  ];
+
+  return (
+    <Dialog>
+      <DialogTrigger asChild>{children}</DialogTrigger>
+
+      <DialogContent className="p-0 overflow-hidden sm:max-w-3xl h-[550px] flex flex-col md:flex-row gap-0">
+        <DialogTitle className="sr-only">Settings</DialogTitle>
+        <DialogDescription className="sr-only">
+          Manage your account settings and preferences.
+        </DialogDescription>
+
+        <aside className="w-full md:w-60 bg-muted/40 border-b md:border-b-0 md:border-r p-4 flex flex-col justify-between shrink-0">
+          <nav className="flex md:flex-col gap-1 overflow-x-auto flex-1">
+            {tabs.map((tab) => {
+              const isActive = activeTab === tab.key;
+              return (
+                <Button
+                  key={tab.key}
+                  variant={isActive ? "default" : "ghost"}
+                  onClick={() => setActiveTab(tab.key)}
+                  className="justify-start rounded-xl"
+                >
+                  <HugeiconsIcon icon={tab.icon} size={18} />
+                  {tab.label}
+                </Button>
+              );
+            })}
+          </nav>
+
+          <div className="hidden md:block pt-3 border-t">
+            <Button
+              variant="destructive"
+              size="lg"
+              className="w-full justify-start gap-2"
+            >
+              <HugeiconsIcon icon={LogOutIcon} size={16} />
+              Logout
+            </Button>
+          </div>
+        </aside>
+
+        <main className="flex-1 p-6 overflow-y-auto">
+          <h2 className="text-lg font-semibold capitalize mb-4">
+            {activeTab} Settings
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            Configure your {activeTab} preferences here.
+          </p>
+        </main>
+      </DialogContent>
+    </Dialog>
+  );
+};
 
 const AppSidebar = () => {
   const { data } = useSession();
+  const pathname = usePathname();
 
   const navLinks = [
-    {
-      icon: Home04Icon,
-      label: "Home",
-      href: "/app",
-    },
-    {
-      icon: TimerIcon,
-      label: "Tracking",
-      href: "/tracking",
-    },
-    {
-      icon: Calendar02Icon,
-      label: "Logs",
-      href: "/logs",
-    },
-    {
-      icon: CheckmarkSquare02Icon,
-      label: "Tasks",
-      href: "/tasks",
-    },
-    {
-      icon: Target01Icon,
-      label: "Goals & Habits",
-      href: "/goals",
-    },
-    {
-      icon: Chart01Icon,
-      label: "Analytics",
-      href: "/analytics",
-    },
-    {
-      icon: BookBookmark01Icon,
-      label: "Journal",
-      href: "/journal",
-    },
-    {
-      icon: BellDotIcon,
-      label: "Reminders",
-      href: "/reminders",
-    },
+    { icon: Home04Icon, label: "Home", href: "/app" },
+    { icon: TimerIcon, label: "Tracking", href: "/tracking" },
+    { icon: Calendar02Icon, label: "Logs", href: "/logs" },
+    { icon: CheckmarkSquare02Icon, label: "Tasks", href: "/tasks" },
+    { icon: Target01Icon, label: "Goals & Habits", href: "/goals" },
+    { icon: Chart01Icon, label: "Analytics", href: "/analytics" },
+    { icon: BookBookmark01Icon, label: "Journal", href: "/journal" },
+    { icon: BellDotIcon, label: "Reminders", href: "/reminders" },
   ];
 
-  const pathname = usePathname();
   return (
     <Sidebar>
       <SidebarHeader>
@@ -85,10 +131,11 @@ const AppSidebar = () => {
             {navLinks.map((link, i) => (
               <SidebarMenuItem key={i}>
                 <SidebarMenuButton
-                  size={"lg"}
+                  size="lg"
                   isActive={pathname.startsWith(link.href)}
                 >
-                  <HugeiconsIcon icon={link.icon} /> {link.label}
+                  <HugeiconsIcon icon={link.icon} />
+                  {link.label}
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
@@ -96,22 +143,28 @@ const AppSidebar = () => {
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
-        <Button
-          size={"lg"}
-          variant={"ghost"}
-          className="flex items-center justify-between"
-        >
-          <div className="flex items-center gap-1 flex-1">
-            <Avatar>
-              <AvatarImage src={data?.user.image ?? undefined} />
-              <AvatarFallback>{data?.user.name[0]}</AvatarFallback>
-            </Avatar>
-            <span className="w-full overflow-hidden text-left text-ellipsis">
-              {data?.user.name}
-            </span>
-          </div>
-          <HugeiconsIcon icon={PreferenceVerticalIcon} size={18} />
-        </Button>
+        <SettingsDialog>
+          <Button
+            size="lg"
+            variant="ghost"
+            className="flex items-center justify-between w-full px-2"
+          >
+            <div className="flex items-center gap-2 flex-1 min-w-0">
+              <Avatar className="size-7">
+                <AvatarImage src={data?.user.image ?? undefined} />
+                <AvatarFallback>{data?.user.name?.[0] ?? "U"}</AvatarFallback>
+              </Avatar>
+              <span className="truncate text-left text-sm">
+                {data?.user.name}
+              </span>
+            </div>
+            <HugeiconsIcon
+              icon={PreferenceVerticalIcon}
+              size={18}
+              className="shrink-0 text-muted-foreground"
+            />
+          </Button>
+        </SettingsDialog>
       </SidebarFooter>
     </Sidebar>
   );
