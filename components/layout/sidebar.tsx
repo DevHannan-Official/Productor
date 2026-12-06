@@ -18,7 +18,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import {
   AccessibilityIcon,
   BellDotIcon,
-  BookBookmark01Icon,
+  BookOpen01Icon,
   Calendar02Icon,
   Chart01Icon,
   CheckmarkSquare02Icon,
@@ -153,7 +153,7 @@ const AppSidebar = () => {
     { icon: CheckmarkSquare02Icon, label: "Tasks", href: "/tasks" },
     { icon: Target01Icon, label: "Goals & Habits", href: "/goals" },
     { icon: Chart01Icon, label: "Analytics", href: "/analytics" },
-    { icon: BookBookmark01Icon, label: "Journal", href: "/journal" },
+    { icon: BookOpen01Icon, label: "Journal", href: "/journal" },
     { icon: BellDotIcon, label: "Reminders", href: "/reminders" },
   ];
 
