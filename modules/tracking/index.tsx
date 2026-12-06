@@ -1,3 +1,4 @@
+import CreateCategoryDialog from "@/modules/tracking/components/create-category";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -51,9 +52,11 @@ const TrackerPage = () => {
             </SelectTrigger>
             <SelectContent className="p-2">
               <SelectGroup>
-                <Button size={"sm"} className="w-full" variant={"ghost"}>
-                  <HugeiconsIcon icon={PlusIcon} /> Create New
-                </Button>
+                <CreateCategoryDialog>
+                  <Button size={"sm"} className="w-full" variant={"ghost"}>
+                    <HugeiconsIcon icon={PlusIcon} /> Create New
+                  </Button>
+                </CreateCategoryDialog>
               </SelectGroup>
               <Separator className="my-2" />
               <SelectGroup>

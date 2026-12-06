@@ -10,6 +10,8 @@ const buttonVariants = cva(
       variant: {
         default:
           "bg-linear-to-b from-primary/90 to-primary text-primary-foreground shadow-[inset_0_1px_0_0_rgba(255,255,255,0.2)] hover:from-primary hover:to-primary/90 active:from-primary active:to-primary aria-expanded:from-primary aria-expanded:to-primary/90",
+        chart:
+          "bg-chart-1 text-primary shadow-[inset_0_1px_0_0_rgba(255,255,255,0.2)] ",
         outline:
           "border-border bg-linear-to-b from-background to-muted/40 text-foreground shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] hover:from-muted/30 hover:to-muted/70 aria-expanded:from-muted/40 aria-expanded:to-muted/80",
         secondary:

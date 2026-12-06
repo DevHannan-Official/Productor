@@ -74,3 +74,14 @@ model Verification {
   @@index([identifier])
   @@map("verification")
 }
+
+model ActivityCategory{
+  id  String  @id @default(cuid())
+  title String
+  icon  String   @default("Folder01Icon")
+
+  createdAt DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([title])
+}
