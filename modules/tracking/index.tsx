@@ -10,34 +10,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
-import {
-  CodeIcon,
-  Dumbbell01Icon,
-  FlagIcon,
-  Mortarboard01Icon,
-  PlayCircleIcon,
-  PlusIcon,
-} from "@hugeicons/core-free-icons";
+import { FlagIcon, PlayCircleIcon, PlusIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
+import { prisma } from "@/lib/prisma";
+import { DynamicHugeIcon } from "@/components/utils/dynamic-huge-icon";
 
-const TrackerPage = () => {
-  const projects = [
-    {
-      icon: CodeIcon,
-      title: "Programming",
-      value: "programming",
-    },
-    {
-      icon: Mortarboard01Icon,
-      title: "Study",
-      value: "study",
-    },
-    {
-      icon: Dumbbell01Icon,
-      title: "Workout",
-      value: "workout",
-    },
-  ];
+const TrackerPage = async () => {
+  const projects = await prisma.activityCategory.findMany({});
 
   return (
     <div className="p-4">
@@ -61,8 +40,8 @@ const TrackerPage = () => {
               <Separator className="my-2" />
               <SelectGroup>
                 {projects.map((project) => (
-                  <SelectItem value={project.value} key={project.value}>
-                    <HugeiconsIcon icon={project.icon} /> {project.title}
+                  <SelectItem value={project.title} key={project.title}>
+                    <DynamicHugeIcon name={project.icon} /> {project.title}
                   </SelectItem>
                 ))}
               </SelectGroup>
