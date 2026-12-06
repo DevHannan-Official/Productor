@@ -9,6 +9,8 @@ const AuthPage = () => {
   async function authSocial(social: "google" | "github") {
     await authClient.signIn.social({
       provider: social,
+      callbackURL: "/app",
+      errorCallbackURL: "/auth",
     });
   }
   return (

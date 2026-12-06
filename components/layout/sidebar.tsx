@@ -1,6 +1,6 @@
 "use client";
 
-import { useSession } from "@/lib/auth-client";
+import { authClient, useSession } from "@/lib/auth-client";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Button } from "../ui/button";
 import AppLogo from "../ui/logo";
@@ -31,7 +31,7 @@ import {
   TimerIcon,
   UserCircleIcon,
 } from "@hugeicons/core-free-icons";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { ReactNode, useState } from "react";
 import {
   Dialog,
@@ -40,18 +40,52 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "../ui/dialog";
+import AccountPanel from "@/modules/settings/account-panel";
 
 const SettingsDialog = ({ children }: { children: ReactNode }) => {
   const [activeTab, setActiveTab] = useState("general");
+  const router = useRouter();
 
   const tabs = [
-    { icon: PreferenceVerticalIcon, label: "General", key: "general" },
-    { icon: PaintBoardIcon, label: "Appearance", key: "appearance" },
-    { icon: UserCircleIcon, label: "Account", key: "account" },
-    { icon: LockIcon, label: "Privacy", key: "privacy" },
-    { icon: AccessibilityIcon, label: "Accessibility", key: "accessibility" },
+    {
+      icon: PreferenceVerticalIcon,
+      label: "General",
+      key: "general",
+      component: () => <h1>General</h1>,
+    },
+    {
+      icon: PaintBoardIcon,
+      label: "Appearance",
+      key: "appearance",
+      component: () => <h1>Appearance</h1>,
+    },
+    {
+      icon: UserCircleIcon,
+      label: "Account",
+      key: "account",
+      component: AccountPanel,
+    },
+    {
+      icon: LockIcon,
+      label: "Privacy",
+      key: "privacy",
+      component: () => <h1>Privacy</h1>,
+    },
+    {
+      icon: AccessibilityIcon,
+      label: "Accessibility",
+      key: "accessibility",
+      component: () => <h1>Accessibiity</h1>,
+    },
   ];
 
+  const currentTab = tabs.find((t) => t.key === activeTab) ?? tabs[0];
+  const ActiveComponent = currentTab.component;
+
+  async function logout() {
+    await authClient.signOut();
+    router.replace("/auth");
+  }
   return (
     <Dialog>
       <DialogTrigger asChild>{children}</DialogTrigger>
@@ -85,6 +119,7 @@ const SettingsDialog = ({ children }: { children: ReactNode }) => {
               variant="destructive"
               size="lg"
               className="w-full justify-start gap-2"
+              onClick={logout}
             >
               <HugeiconsIcon icon={LogOutIcon} size={16} />
               Logout
@@ -93,12 +128,13 @@ const SettingsDialog = ({ children }: { children: ReactNode }) => {
         </aside>
 
         <main className="flex-1 p-6 overflow-y-auto">
-          <h2 className="text-lg font-semibold capitalize mb-4">
+          <h2 className="text-lg font-semibold capitalize">
             {activeTab} Settings
           </h2>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground mb-8">
             Configure your {activeTab} preferences here.
           </p>
+          <ActiveComponent />
         </main>
       </DialogContent>
     </Dialog>
