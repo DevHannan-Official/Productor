@@ -41,6 +41,7 @@ import {
   DialogTrigger,
 } from "../ui/dialog";
 import AccountPanel from "@/modules/settings/account-panel";
+import Link from "next/link";
 
 const SettingsDialog = ({ children }: { children: ReactNode }) => {
   const [activeTab, setActiveTab] = useState("general");
@@ -167,11 +168,14 @@ const AppSidebar = () => {
             {navLinks.map((link, i) => (
               <SidebarMenuItem key={i}>
                 <SidebarMenuButton
+                  asChild
                   size="lg"
                   isActive={pathname.startsWith(link.href)}
                 >
-                  <HugeiconsIcon icon={link.icon} />
-                  {link.label}
+                  <Link href={link.href}>
+                    <HugeiconsIcon icon={link.icon} />
+                    {link.label}
+                  </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
