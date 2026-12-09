@@ -23,6 +23,9 @@ model User {
   sessions      Session[]
   accounts      Account[]
 
+  projects  Project[]
+  activities  Activity[]
+
   @@unique([email])
   @@map("user")
 }
@@ -54,6 +57,7 @@ model Account {
   idToken               String?
   accessTokenExpiresAt  DateTime?
   refreshTokenExpiresAt DateTime?
+  
   scope                 String?
   password              String?
   createdAt             DateTime  @default(now())
@@ -75,13 +79,36 @@ model Verification {
   @@map("verification")
 }
 
-model ActivityCategory{
+model Project{
   id  String  @id @default(cuid())
   title String
   icon  String   @default("Folder01Icon")
+  userId  String
+  user  User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  activities  Activity[]
 
   createdAt DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
-  @@index([title])
+  @@index([userId])
+}
+
+model Activity{
+  id  String  @id @default(cuid())
+  title String
+  userId  String
+  projectId String
+  startTime DateTime
+  endTime DateTime?
+  duration  Int?
+
+  project Project  @relation(fields: [projectId], references: [id])
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([userId, startTime])
+  @@index([userId, endTime])
 }

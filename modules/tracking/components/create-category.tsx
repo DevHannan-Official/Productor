@@ -12,7 +12,7 @@ import {
   SearchIcon,
 } from "@hugeicons/core-free-icons";
 import { DynamicHugeIcon } from "../../../components/utils/dynamic-huge-icon";
-import { createCategory } from "@/modules/tracking/actions/category";
+import { createProject } from "@/modules/tracking/actions/projects";
 import {
   Dialog,
   DialogContent,
@@ -104,7 +104,7 @@ export default function CreateCategoryDialog({
 
     setIsSaving(true);
     try {
-      await createCategory({
+      await createProject({
         title: title.trim(),
         icon: selectedIcon,
       });
@@ -159,7 +159,7 @@ export default function CreateCategoryDialog({
               />
             </div>
 
-            <div className="grid max-h-52 grid-cols-[repeat(auto-fill,minmax(2.5rem,1fr))] justify-items-center gap-2 overflow-y-auto rounded-md border p-2">
+            <div className="grid max-h-52 grid-cols-[repeat(auto-fill,minmax(2.5rem,1fr))] justify-items-center gap-2 overflow-y-auto rounded-xl border p-2">
               {!search.trim() ? (
                 FEATURED_ICONS.map((item) => {
                   const isSelected = selectedIcon === item.name;
